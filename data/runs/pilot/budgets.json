@@ -1,0 +1,162 @@
+[
+  {
+    "dataset": "iris",
+    "model": "mlp",
+    "min_point": 584,
+    "min_loss": 0.06578269600868225,
+    "budget": 1752,
+    "status": "ok",
+    "literal_budget": 1752,
+    "seconds": 13.2
+  },
+  {
+    "dataset": "iris",
+    "model": "xgb",
+    "min_point": 289,
+    "min_loss": 0.09532878351747058,
+    "budget": 867,
+    "status": "ok",
+    "literal_budget": 63,
+    "seconds": 19.4
+  },
+  {
+    "dataset": "vehicle",
+    "model": "mlp",
+    "min_point": 256,
+    "min_loss": 0.37653183937072754,
+    "budget": 768,
+    "status": "ok",
+    "literal_budget": 768,
+    "seconds": 14.6
+  },
+  {
+    "dataset": "vehicle",
+    "model": "xgb",
+    "min_point": 24,
+    "min_loss": 0.48757839652107043,
+    "budget": 72,
+    "status": "ok",
+    "literal_budget": 72,
+    "seconds": 24.0
+  },
+  {
+    "dataset": "breast_cancer",
+    "model": "mlp",
+    "min_point": 76,
+    "min_loss": 0.10855789482593536,
+    "budget": 228,
+    "status": "ok",
+    "literal_budget": 228,
+    "seconds": 10.8
+  },
+  {
+    "dataset": "breast_cancer",
+    "model": "xgb",
+    "min_point": 133,
+    "min_loss": 0.16478591603756063,
+    "budget": 399,
+    "status": "ok",
+    "literal_budget": 123,
+    "seconds": 7.1
+  },
+  {
+    "dataset": "spambase",
+    "model": "mlp",
+    "min_point": 40,
+    "min_loss": 0.18037056922912598,
+    "budget": 120,
+    "status": "ok",
+    "literal_budget": 120,
+    "seconds": 56.6
+  },
+  {
+    "dataset": "spambase",
+    "model": "xgb",
+    "min_point": 46,
+    "min_loss": 0.14354486424648383,
+    "budget": 138,
+    "status": "ok",
+    "literal_budget": 138,
+    "seconds": 15.1
+  },
+  {
+    "dataset": "synthetic",
+    "model": "mlp",
+    "min_point": 42,
+    "min_loss": 0.0961102768778801,
+    "budget": 126,
+    "status": "ok",
+    "literal_budget": 126,
+    "seconds": 77.0
+  },
+  {
+    "dataset": "synthetic",
+    "model": "xgb",
+    "min_point": 30,
+    "min_loss": 0.07794091382056649,
+    "budget": 90,
+    "status": "ok",
+    "literal_budget": 90,
+    "seconds": 11.1
+  },
+  {
+    "dataset": "adult",
+    "model": "mlp",
+    "min_point": 17,
+    "min_loss": 0.30668380856513977,
+    "budget": 51,
+    "status": "ok",
+    "literal_budget": 51,
+    "seconds": 373.6
+  },
+  {
+    "dataset": "adult",
+    "model": "xgb",
+    "min_point": 56,
+    "min_loss": 0.27959384134619636,
+    "budget": 168,
+    "status": "ok",
+    "literal_budget": 168,
+    "seconds": 24.1
+  },
+  {
+    "dataset": "puma32h",
+    "model": "mlp",
+    "min_point": 301,
+    "min_loss": 0.14703767001628876,
+    "budget": 903,
+    "status": "ok",
+    "literal_budget": 21,
+    "seconds": 86.9
+  },
+  {
+    "dataset": "puma32h",
+    "model": "xgb",
+    "min_point": 64,
+    "min_loss": 0.06767091401483187,
+    "budget": 192,
+    "status": "ok",
+    "literal_budget": 192,
+    "seconds": 8.0
+  },
+  {
+    "dataset": "california",
+    "model": "mlp",
+    "min_point": 9547,
+    "min_loss": 0.19789640605449677,
+    "budget": 10000,
+    "status": "min_after_first_third",
+    "literal_budget": 3567,
+    "seconds": 116.3
+  },
+  {
+    "dataset": "california",
+    "model": "xgb",
+    "min_point": 123,
+    "min_loss": 0.16797452085108808,
+    "budget": 369,
+    "status": "ok",
+    "literal_budget": 369,
+    "seconds": 9.3
+  }
+]

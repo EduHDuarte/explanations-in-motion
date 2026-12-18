@@ -1,0 +1,20 @@
+\begin{tabular}{llrr@{\hspace{8pt}}rr@{\hspace{8pt}}rr@{\hspace{8pt}}rr}
+\hline
+ & & \multicolumn{2}{c}{$\rho$} & \multicolumn{2}{c}{top-$k$ ($k = 15$)} & \multicolumn{2}{c}{angle} & \multicolumn{2}{c}{rel.\ L2} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+model & method & prev. & final & prev. & final & prev. & final & prev. & final \\
+\hline
+MLP & Feature ablation & 1.00 & 0.97 & 15 & 13 & 0.8$^\circ$ & 9.1$^\circ$ & 2.0\% & 35\% \\
+ & LIME & 1.00 & 0.96 & 15 & 13.5 & 0.9$^\circ$ & 10.8$^\circ$ & 2.0\% & 37\% \\
+ & KernelSHAP & 1.00 & 0.97 & 15 & 13.5 & 1.0$^\circ$ & 9.9$^\circ$ & 2.3\% & 37\% \\
+ & Saliency & 1.00 & 0.95 & 15 & 14 & 0.8$^\circ$ & 9.9$^\circ$ & 1.9\% & 36\% \\
+ & Integrated Gradients & 1.00 & 0.97 & 15 & 13.5 & 0.8$^\circ$ & 8.9$^\circ$ & 2.0\% & 34\% \\
+ & Input $\times$ Gradient & 1.00 & 0.97 & 15 & 13.5 & 0.9$^\circ$ & 10.1$^\circ$ & 2.0\% & 35\% \\
+ & SmoothGrad & 1.00 & 0.95 & 15 & 14 & 0.7$^\circ$ & 9.9$^\circ$ & 1.9\% & 36\% \\
+ & DeepLIFT-SHAP & 1.00 & 0.97 & 15 & 13.5 & 0.9$^\circ$ & 9.7$^\circ$ & 2.3\% & 37\% \\
+XGBoost & Feature ablation & 1.00 & 0.98 & 15 & 13.5 & 1.3$^\circ$ & 9.4$^\circ$ & 2.3\% & 22\% \\
+ & LIME & 1.00 & 0.94 & 15 & 13.5 & 1.6$^\circ$ & 11.4$^\circ$ & 2.8\% & 26\% \\
+ & KernelSHAP & 1.00 & 0.98 & 15 & 14 & 1.1$^\circ$ & 8.9$^\circ$ & 2.0\% & 27\% \\
+ & TreeSHAP & 1.00 & 0.99 & 15 & 14 & 0.9$^\circ$ & 9.2$^\circ$ & 1.7\% & 26\% \\
+\hline
+\end{tabular}

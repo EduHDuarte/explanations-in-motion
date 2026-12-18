@@ -1,0 +1,16 @@
+{
+  "model": "mlp",
+  "dataset": "puma32h",
+  "seed": 0,
+  "ceiling": 10000,
+  "task": "regression",
+  "n_train": 6553,
+  "n_holdout": 1639,
+  "n_features": 32,
+  "seconds": 86.9,
+  "commit": "0cf6e140cac78fcbfc9b425f3899d5888d97abe9",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0"
+}

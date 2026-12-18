@@ -1,0 +1,20 @@
+\begin{tabular}{llrr@{\hspace{8pt}}rr@{\hspace{8pt}}rr@{\hspace{8pt}}rr}
+\hline
+ & & \multicolumn{2}{c}{$\rho$} & \multicolumn{2}{c}{top-$k$ ($k = 8$)} & \multicolumn{2}{c}{angle} & \multicolumn{2}{c}{rel.\ L2} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+model & method & prev. & final & prev. & final & prev. & final & prev. & final \\
+\hline
+MLP & Feature ablation & 1.00 & 0.95\textsubscript{9} & 8 & 7\textsubscript{9} & 0.2$^\circ$ & 8.7$^\circ$\textsubscript{9} & 0.8\% & 33\%\textsubscript{9} \\
+ & LIME & 1.00 & 0.96\textsubscript{9} & 8 & 7\textsubscript{9} & 0.2$^\circ$ & 9.0$^\circ$\textsubscript{9} & 0.8\% & 33\%\textsubscript{9} \\
+ & KernelSHAP & 1.00 & 0.95\textsubscript{9} & 8 & 7\textsubscript{9} & 0.2$^\circ$ & 8.8$^\circ$\textsubscript{9} & 0.8\% & 33\%\textsubscript{9} \\
+ & Saliency & 1.00 & 0.95\textsubscript{9} & 8 & 6\textsubscript{9} & 0.2$^\circ$ & 9.3$^\circ$\textsubscript{9} & 0.7\% & 33\%\textsubscript{9} \\
+ & Integrated Gradients & 1.00 & 0.95\textsubscript{9} & 8 & 7\textsubscript{9} & 0.2$^\circ$ & 9.0$^\circ$\textsubscript{9} & 0.7\% & 33\%\textsubscript{9} \\
+ & Input $\times$ Gradient & 1.00 & 0.95\textsubscript{9} & 8 & 7\textsubscript{9} & 0.2$^\circ$ & 8.9$^\circ$\textsubscript{9} & 0.7\% & 33\%\textsubscript{9} \\
+ & SmoothGrad & 1.00 & 0.94\textsubscript{9} & 8 & 6\textsubscript{9} & 0.2$^\circ$ & 9.3$^\circ$\textsubscript{9} & 0.8\% & 33\%\textsubscript{9} \\
+ & DeepLIFT-SHAP & 1.00 & 0.94\textsubscript{9} & 8 & 7\textsubscript{9} & 0.2$^\circ$ & 9.0$^\circ$\textsubscript{9} & 0.8\% & 33\%\textsubscript{9} \\
+XGBoost & Feature ablation & 1.00 & 0.92\textsubscript{9} & 8 & 6\textsubscript{9} & 1.1$^\circ$ & 13.3$^\circ$\textsubscript{9} & 2.0\% & 26\%\textsubscript{9} \\
+ & LIME & 1.00 & 0.94\textsubscript{9} & 8 & 7\textsubscript{9} & 1.0$^\circ$ & 11.2$^\circ$\textsubscript{9} & 1.8\% & 23\%\textsubscript{9} \\
+ & KernelSHAP & 1.00 & 0.93\textsubscript{9} & 8 & 7\textsubscript{9} & 1.1$^\circ$ & 12.1$^\circ$\textsubscript{9} & 1.9\% & 24\%\textsubscript{9} \\
+ & TreeSHAP & 1.00 & 0.93\textsubscript{9} & 8 & 7\textsubscript{9} & 1.0$^\circ$ & 12.1$^\circ$\textsubscript{9} & 1.8\% & 23\%\textsubscript{9} \\
+\hline
+\end{tabular}

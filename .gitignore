@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.env
+
+# Generated figures and tables (`just reproduce`)
+/outputs/
+
+# Full runs and release archives are never versioned
+/runs/
+/release/
+
+# macOS
+.DS_Store

@@ -1,0 +1,9 @@
+The derived data in data/ (training histories, global attribution vectors,
+analysis tables and the records of the pilot studies) and the full runs
+published with the releases of this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+The datasets themselves are not redistributed here: the code downloads them
+from their sources (scikit-learn, OpenML), each under its own terms; see
+docs/datasets.md.

@@ -1,0 +1,26 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=7000"]
+      - id: detect-private-key
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+        exclude: '^(data/|tests/expected/|src/eim/thesis/fonts/GUST-FONT-LICENSE.txt)'
+      - id: trailing-whitespace
+        exclude: '^(data/|tests/expected/|src/eim/thesis/fonts/GUST-FONT-LICENSE.txt)'
+      - id: check-merge-conflict
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]

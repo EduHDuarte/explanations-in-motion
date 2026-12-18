@@ -1,0 +1,64 @@
+# Artifacts of the thesis
+
+`just reproduce` writes the 20 figures and 27 tables of the thesis into `outputs/`, with the paths of the thesis sources (`figures/<chapter>/*.pdf`, `tables/*.tex`). The chapter folders keep the Portuguese names of the sources: `antecedentes` (background), `introducao`, `medidas` (measures), `metodo` (method) and `resultados`. `just verify` compares every file with `tests/expected/` byte for byte, and fails on extra files.
+
+Two details make that possible. Six figures (pilot-tolerance, iris-vector, iris-dates, budget-curves, milestones, pipeline) were drawn with matplotlib's macOS backend, which cuts the figure size to whole pixels at 100 dpi, so their generators save with `style.save(..., pixels=True)`. And matplotlib's PDF backend writes embedded fonts in file-path order, so `style` writes the vendored Latin Modern fonts first to make the order the same everywhere.
+
+Inputs are under `data/` (or `$EIM_DATA`):
+
+- `R` = `runs/full/<dataset>-<model>/seed-<n>/`, ten seeds. The code reads it through `global_vectors`, so it also runs on full runs.
+- `P` = `runs/pilot/`, the budget pilot.
+- `A` = `analysis/full/`.
+- `PP` = `preliminary/pilot/`, the pilot study.
+
+Generators are in `src/eim/thesis/`.
+
+| # | Artifact | Thesis label | Section | Output | Generator | Inputs |
+|---|---|---|---|---|---|---|
+| 1 | Figure | `figure:method:pilot-tolerance` | Method, Study Design | `outputs/figures/antecedentes/pilot-tolerance.pdf` | `preliminary.figure_pilot_tolerance` (via `preliminary.build`) | `PP/outputs/*/metrics.csv`, `PP/outputs/*/analysis/stability_metrics.csv` |
+| 2 | Figure | `figure:introduction:iris-vector` | Introduction | `outputs/figures/introducao/iris-vector.pdf` | `iris_vector.build` | `R/iris-mlp/seed-0/{meta.json,explanations.npz}`; photograph `src/eim/thesis/assets/petal-sepal.jpg` |
+| 3 | Figure | `figure:measures:iris-dates` | Measures, Iris example | `outputs/figures/medidas/iris-dates.pdf` | `iris_dates.write_figure` | `R/iris-mlp/seed-0/{meta.json,explanations.npz}` |
+| 4 | Figure | `figure:method:budget-curves` | Appendix, Training Budget | `outputs/figures/metodo/budget-curves.pdf` | `budget_pilot.build` | `P/{budgets.json,performance.json}`, `P/<pair>/history.json`, `A/guard.csv` |
+| 5 | Figure | `figure:background:milestones` | Background, Stopping Rules | `outputs/figures/metodo/milestones.pdf` | `milestones.build` | `R/iris-mlp/seed-0/{history.json,meta.json}` |
+| 6 | Figure | `figure:method:pipeline` | Method, Study Design | `outputs/figures/metodo/pipeline.pdf` | `pipeline.build` | none |
+| 7 | Figure | `figure:appendix:after-min` | Appendix, From the Minimum to Each Later Point | `outputs/figures/resultados/after-min-angle.pdf` | `after_min.write_all` | `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`) |
+| 8 | Figure | `figure:results:ground-truth` | Results, Known Ground Truth | `outputs/figures/resultados/ground-truth.pdf` | `results.figure_truth` (via `results.write_all`) | `A/truth.csv`; `R/sparse_parity-mlp/seed-*/history.json` |
+| 9 | Figure | `figure:results:readings` | Results, The Minimum Against the Final Explanation | `outputs/figures/resultados/milestone-readings.pdf` | `results.figure_readings` | `A/readings.csv`, `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`) |
+| 10 | Figure | `figure:results:norms` | Results, The Other Methods | `outputs/figures/resultados/norm-ratios.pdf` | `results.figure_norms` | `A/runs.csv`; `R` of the 7 tabular datasets, both models: `explanations.npz` (all method keys) |
+| 11 | Figure | `figure:results:stability-rules` | Results, Two Contrasts | `outputs/figures/resultados/stability-rules.pdf` | `stability_rules.write_all` | `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`) |
+| 12 | Figure | `figure:results:tolerance` | Results, Sensitivity | `outputs/figures/resultados/tolerance-curve.pdf` | `tolerance.write_all` | `A/readings.csv`, `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`) |
+| 13 | Figure | `figure:results:trajectory` | Results, Two Contrasts | `outputs/figures/resultados/trajectory.pdf` | `results.figure_trajectory` | `A/runs.csv`; `R/puma32h-mlp/seed-*/{explanations.npz,permutation_replicate.npz,history.json}` |
+| 14 | Figure | `figure:appendix:other-methods-adult` | Appendix, What the Figures and Tables Show | `outputs/figures/resultados/other-methods-adult.pdf` | `other_methods.write_all` (`figure`) | `A/readings.csv`, `A/runs.csv`, `A/bootstrap.csv`; `R`: `explanations.npz` and `sampling_replicate.npz` (`lime`, `kernel_shap`, `smoothgrad`) |
+| 15 | Figure | `figure:appendix:other-methods-breast-cancer` | Appendix, What the Figures and Tables Show | `outputs/figures/resultados/other-methods-breast-cancer.pdf` | `other_methods.write_all` (`figure`) | `A/readings.csv`, `A/runs.csv`, `A/bootstrap.csv`; `R`: `explanations.npz` and `sampling_replicate.npz` (`lime`, `kernel_shap`, `smoothgrad`) |
+| 16 | Figure | `figure:appendix:other-methods-iris` | Appendix, What the Figures and Tables Show | `outputs/figures/resultados/other-methods-iris.pdf` | `other_methods.write_all` (`figure`) | `A/readings.csv`, `A/runs.csv`, `A/bootstrap.csv`; `R`: `explanations.npz` and `sampling_replicate.npz` (`lime`, `kernel_shap`, `smoothgrad`) |
+| 17 | Figure | `figure:appendix:other-methods-puma32h` | Appendix, What the Figures and Tables Show | `outputs/figures/resultados/other-methods-puma32h.pdf` | `other_methods.write_all` (`figure`) | `A/readings.csv`, `A/runs.csv`, `A/bootstrap.csv`; `R`: `explanations.npz` and `sampling_replicate.npz` (`lime`, `kernel_shap`, `smoothgrad`) |
+| 18 | Figure | `figure:appendix:other-methods-spambase` | Appendix, What the Figures and Tables Show | `outputs/figures/resultados/other-methods-spambase.pdf` | `other_methods.write_all` (`figure`) | `A/readings.csv`, `A/runs.csv`, `A/bootstrap.csv`; `R`: `explanations.npz` and `sampling_replicate.npz` (`lime`, `kernel_shap`, `smoothgrad`) |
+| 19 | Figure | `figure:appendix:other-methods-synthetic` | Appendix, What the Figures and Tables Show | `outputs/figures/resultados/other-methods-synthetic.pdf` | `other_methods.write_all` (`figure`) | `A/readings.csv`, `A/runs.csv`, `A/bootstrap.csv`; `R`: `explanations.npz` and `sampling_replicate.npz` (`lime`, `kernel_shap`, `smoothgrad`) |
+| 20 | Figure | `figure:appendix:other-methods-vehicle` | Appendix, What the Figures and Tables Show | `outputs/figures/resultados/other-methods-vehicle.pdf` | `other_methods.write_all` (`figure`) | `A/readings.csv`, `A/runs.csv`, `A/bootstrap.csv`; `R`: `explanations.npz` and `sampling_replicate.npz` (`lime`, `kernel_shap`, `smoothgrad`) |
+| 21 | Table | `table:method:budget` | Appendix, Training Budget | `outputs/tables/budget.tex` | `budget_pilot.write_table` | as `budget-curves.pdf` |
+| 22 | Table | `table:datasets:summary` | Method, Datasets | `outputs/tables/datasets.tex` | `datasets.write_table` | `P/<pair>/meta.json` |
+| 23 | Table | `table:measures:iris-dates` | Measures, Iris example | `outputs/tables/iris-dates.tex` | `iris_dates.write_table` | as `iris-dates.pdf` |
+| 24 | Table | `table:measures:toy` | Measures | `outputs/tables/measures-toy.tex` | `measures.write_toy_table` | none (toy example) |
+| 25 | Table | `table:results:after-min` | Results, Sensitivity | `outputs/tables/results-after-min.tex` | `after_min.write_table` | as `after-min-angle.pdf` |
+| 26 | Table | `table:appendix:budget-two-thirds` | Appendix | `outputs/tables/results-budget-two-thirds.tex` | `budget_shorter.write_table` | `A/runs.csv`; `R`: `explanations.npz` (`permutation`), `permutation_replicate.npz`, `history.json` |
+| 27 | Table | `table:results:iris` | Results, Iris as a Guided Example | `outputs/tables/results-iris.tex` | `results.write_iris_table` | `A/readings.csv`, `A/runs.csv`; `R/iris-mlp/seed-0` (`permutation` and its replicate) |
+| 28 | Table | `table:results:milestones` | Results, The Minimum Against the Final Explanation | `outputs/tables/results-milestones.tex` | `results.write_milestone_table` | `A/readings.csv`, `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`); `history.json` |
+| 29 | Table | `table:results:models` | Results, The Minimum Against the Final Explanation | `outputs/tables/results-models.tex` | `results.write_models_table` | `A/runs.csv`; `R`: `explanations.npz` (`permutation`), `history.json` |
+| 30 | Table | `table:results:parity` | Results, Known Ground Truth | `outputs/tables/results-parity.tex` | `results.write_parity_table` | `R/sparse_parity-mlp/seed-*/{explanations.npz,history.json}` |
+| 31 | Table | `table:appendix:readings-final-holdout-min` | Appendix | `outputs/tables/results-readings-final-holdout_min.tex` | `results.write_reading_table` (final, `holdout_min`) | `A/readings.csv`, `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`) |
+| 32 | Table | `table:appendix:readings-final-patience` | Appendix | `outputs/tables/results-readings-final-patience.tex` | `results.write_reading_table` (final, `patience`) | `A/readings.csv`, `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`) |
+| 33 | Table | `table:appendix:readings-final-gl2` | Appendix | `outputs/tables/results-readings-final-gl2.tex` | `results.write_reading_table` (final, `gl2`) | `A/readings.csv`, `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`) |
+| 34 | Table | `table:appendix:readings-previous-holdout-min` | Appendix | `outputs/tables/results-readings-previous-holdout_min.tex` | `results.write_reading_table` (previous, `holdout_min`) | `A/readings.csv`, `A/runs.csv`; `R`: `explanations.npz` (`points`, `permutation`), `permutation_replicate.npz` (`permutation`) |
+| 35 | Table | `table:appendix:repeats-50` | Appendix | `outputs/tables/results-repeats-50.tex` | `repeats.write_table` | `RP/n50/analysis/{readings,runs}.csv`, `RP/n50/runs/<pair>/seed-*/` (`explanations.npz`, `permutation_replicate.npz`, `history.json`); `RP` = `data/analysis/permutation-repeats-50-readings` |
+| 36 | Table | `table:appendix:repeats-50-previous` | Appendix | `outputs/tables/results-repeats-50-previous.tex` | `repeats_previous.write_table` | as `results-repeats-50`, from `data/analysis/permutation-repeats-50-previous-readings/n50` |
+| 37 | Table | `table:appendix:repeats-50-two-thirds` | Appendix | `outputs/tables/results-repeats-50-two-thirds.tex` | `sensitivity.write_corner_table` | `A/runs.csv`; `data/analysis/permutation-repeats-50-two-thirds-readings/n50/runs/` |
+| 38 | Table | `table:results:sensitivity` | Results, Sensitivity | `outputs/tables/results-sensitivity.tex` | `sensitivity.write_sensitivity_table` | the inputs of `results-milestones`, `results-budget-two-thirds`, `results-repeats-50` and `results-repeats-50-two-thirds` |
+| 39 | Table | `table:method:software` | Appendix, Software | `outputs/tables/software.tex` | `software.write_table` | `R/*/seed-*/meta.json` (every pair) |
+| 40 | Table | `table:appendix:stability-rules` | Appendix, The Variants | `outputs/tables/stability-rules.tex` | `stability_rules.write_table` | as `stability-rules.pdf` |
+| 41 | Table | `table:appendix:other-methods-adult` | Appendix, What the Figures and Tables Show | `outputs/tables/other-methods-adult.tex` | `other_methods.write_table` | as `other-methods-adult.pdf` |
+| 42 | Table | `table:appendix:other-methods-breast-cancer` | Appendix, What the Figures and Tables Show | `outputs/tables/other-methods-breast-cancer.tex` | `other_methods.write_table` | as `other-methods-breast-cancer.pdf` |
+| 43 | Table | `table:appendix:other-methods-iris` | Appendix, What the Figures and Tables Show | `outputs/tables/other-methods-iris.tex` | `other_methods.write_table` | as `other-methods-iris.pdf` |
+| 44 | Table | `table:appendix:other-methods-puma32h` | Appendix, What the Figures and Tables Show | `outputs/tables/other-methods-puma32h.tex` | `other_methods.write_table` | as `other-methods-puma32h.pdf` |
+| 45 | Table | `table:appendix:other-methods-spambase` | Appendix, What the Figures and Tables Show | `outputs/tables/other-methods-spambase.tex` | `other_methods.write_table` | as `other-methods-spambase.pdf` |
+| 46 | Table | `table:appendix:other-methods-synthetic` | Appendix, What the Figures and Tables Show | `outputs/tables/other-methods-synthetic.tex` | `other_methods.write_table` | as `other-methods-synthetic.pdf` |
+| 47 | Table | `table:appendix:other-methods-vehicle` | Appendix, What the Figures and Tables Show | `outputs/tables/other-methods-vehicle.tex` | `other_methods.write_table` | as `other-methods-vehicle.pdf` |

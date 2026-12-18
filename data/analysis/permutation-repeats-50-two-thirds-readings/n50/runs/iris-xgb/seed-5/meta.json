@@ -1,0 +1,32 @@
+{
+  "model": "xgb",
+  "dataset": "iris",
+  "seed": 5,
+  "task": "multiclass",
+  "budget": 867,
+  "min_point": 13,
+  "n_points": 144,
+  "names": [
+    "sepal length (cm)",
+    "sepal width (cm)",
+    "petal length (cm)",
+    "petal width (cm)"
+  ],
+  "jaccard_k": 2,
+  "explain_params": {
+    "n_background": 50,
+    "kernel_shap_samples": 2056,
+    "lime_samples": 5000,
+    "permutation_repeats": 5
+  },
+  "threads": 2,
+  "noise_seed": 10005,
+  "seconds": 96.0,
+  "commit": "70acc9ce3e08bb149f5420de4462cc632fd3d203",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1",
+  "shap": "0.54.1",
+  "lime": "0.2.0.1",
+  "xgboost": "3.4.1"
+}

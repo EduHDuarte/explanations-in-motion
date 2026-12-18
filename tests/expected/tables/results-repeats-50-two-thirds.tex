@@ -1,0 +1,20 @@
+\begin{tabular}{llrrrrr}
+\hline
+dataset & model & $\rho$ & top-$k$ in common & angle & rel.\ L2 & norm ratio \\
+\hline
+Iris & MLP$^{*}$ & 1.00 & 2 of 2 & 3.0$^\circ$ & 18\% & 1.20 \\
+ & XGBoost$^{*}$ & 1.00 & 2 of 2 & 1.6$^\circ$ & 8.2\% & 1.01 \\
+Vehicle & MLP & 0.99 & 4.5 of 5 & 3.6$^\circ$ & 24\% & 1.30 \\
+ & XGBoost & 0.98 & 5 of 5 & 7.2$^\circ$ & 14\% & 0.97 \\
+Breast Cancer & MLP$^{*}$ & 0.99 & 7 of 8 & 6.5$^\circ$ & 21\% & 1.22 \\
+ & XGBoost$^{*}$ & 0.95 & 8 of 8 & 13.4$^\circ$ & 23\% & 1.02 \\
+Spambase & MLP & 0.99 & 14.5 of 15 & 6.3$^\circ$ & 20\% & 1.22 \\
+ & XGBoost & 0.98 & 14 of 15 & 5.6$^\circ$ & 12\% & 0.96 \\
+Synthetic & MLP$^{*}$ & 0.98 & 5 of 5 & 0.7$^\circ$ & 4.2\% & 1.04 \\
+ & XGBoost$^{*}$ & 0.93 & 5 of 5 & 0.8$^\circ$ & 15\% & 1.17 \\
+Adult & MLP & 0.98 & 3 of 4 & 9.5$^\circ$ & 31\% & 1.39 \\
+ & XGBoost & 1.00 & 4 of 4 & 3.5$^\circ$ & 10\% & 1.09 \\
+Puma32H & MLP & 0.80 & 6 of 8 & 0.4$^\circ$ & 1.2\% & 1.01 \\
+ & XGBoost & 0.66 & 5 of 8 & 0.2$^\circ$ & 0.6\% & 1.01 \\
+\hline
+\end{tabular}

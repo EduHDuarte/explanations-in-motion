@@ -1,0 +1,20 @@
+\begin{tabular}{llrr@{\hspace{8pt}}rr@{\hspace{8pt}}rr@{\hspace{8pt}}rr}
+\hline
+ & & \multicolumn{2}{c}{$\rho$} & \multicolumn{2}{c}{top-$k$ ($k = 2$)} & \multicolumn{2}{c}{angle} & \multicolumn{2}{c}{rel.\ L2} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+model & method & prev. & final & prev. & final & prev. & final & prev. & final \\
+\hline
+MLP & Feature ablation & 1.00 & 1.00\textsubscript{9} & 2 & 2\textsubscript{9} & 0.1$^\circ$ & 3.7$^\circ$\textsubscript{9} & 0.7\% & 31\%\textsubscript{9} \\
+ & LIME & 1.00 & 1.00\textsubscript{9} & 2 & 2\textsubscript{9} & 0.1$^\circ$ & 6.1$^\circ$\textsubscript{9} & 0.7\% & 32\%\textsubscript{9} \\
+ & KernelSHAP & 1.00 & 0.80\textsubscript{9} & 2 & 2\textsubscript{9} & 0.1$^\circ$ & 4.0$^\circ$\textsubscript{9} & 0.7\% & 29\%\textsubscript{9} \\
+ & Saliency & 1.00 & 1.00\textsubscript{9} & 2 & 2\textsubscript{9} & 0.1$^\circ$ & 2.9$^\circ$\textsubscript{9} & 1.0\% & 35\%\textsubscript{9} \\
+ & Integrated Gradients & 1.00 & 1.00\textsubscript{9} & 2 & 2\textsubscript{9} & 0.1$^\circ$ & 3.7$^\circ$\textsubscript{9} & 0.7\% & 31\%\textsubscript{9} \\
+ & Input $\times$ Gradient & 1.00 & 0.80\textsubscript{9} & 2 & 2\textsubscript{9} & 0.1$^\circ$ & 3.5$^\circ$\textsubscript{9} & 0.8\% & 34\%\textsubscript{9} \\
+ & SmoothGrad & 1.00 & 1.00\textsubscript{9} & 2 & 2\textsubscript{9} & 0.1$^\circ$ & 3.4$^\circ$\textsubscript{9} & 0.8\% & 35\%\textsubscript{9} \\
+ & DeepLIFT-SHAP & 1.00 & 0.80\textsubscript{9} & 2 & 2\textsubscript{9} & 0.1$^\circ$ & 4.1$^\circ$\textsubscript{9} & 0.7\% & 29\%\textsubscript{9} \\
+XGBoost & Feature ablation & 1.00 & 1.00 & 2 & 2 & 0.2$^\circ$ & 7.2$^\circ$ & 3.4\% & 27\% \\
+ & LIME & 1.00 & 1.00 & 2 & 2 & 0.2$^\circ$ & 10.2$^\circ$ & 3.4\% & 26\% \\
+ & KernelSHAP & 1.00 & 1.00 & 2 & 2 & 0.2$^\circ$ & 7.3$^\circ$ & 3.4\% & 26\% \\
+ & TreeSHAP & 1.00 & 0.90 & 2 & 2 & 0.2$^\circ$ & 7.1$^\circ$ & 3.3\% & 26\% \\
+\hline
+\end{tabular}

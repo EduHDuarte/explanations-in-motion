@@ -1,0 +1,16 @@
+{
+  "model": "mlp",
+  "dataset": "synthetic",
+  "seed": 0,
+  "ceiling": 10000,
+  "task": "binary",
+  "n_train": 6400,
+  "n_holdout": 1600,
+  "n_features": 20,
+  "seconds": 77.0,
+  "commit": "cb3e6d2ddeaf48cf1741a0b738488b101cbd77b9",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0"
+}

@@ -1,0 +1,33 @@
+{
+  "model": "mlp",
+  "dataset": "iris",
+  "seed": 3,
+  "task": "multiclass",
+  "budget": 1752,
+  "min_point": 822,
+  "n_points": 190,
+  "names": [
+    "sepal length (cm)",
+    "sepal width (cm)",
+    "petal length (cm)",
+    "petal width (cm)"
+  ],
+  "jaccard_k": 2,
+  "explain_params": {
+    "n_background": 50,
+    "kernel_shap_samples": 2056,
+    "lime_samples": 5000,
+    "permutation_repeats": 5
+  },
+  "threads": 2,
+  "noise_seed": 10003,
+  "seconds": 84.4,
+  "commit": "70acc9ce3e08bb149f5420de4462cc632fd3d203",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1",
+  "shap": "0.54.1",
+  "lime": "0.2.0.1",
+  "torch": "2.15.0",
+  "captum": "0.9.0"
+}

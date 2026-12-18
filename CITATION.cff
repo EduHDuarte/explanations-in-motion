@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the thesis below."
+title: "Explanations in motion: code and data of the thesis Evaluating the Evolution of Post-hoc Interpretability Explanations During the Training Process of Machine Learning Models"
+type: software
+version: 1.0.0
+date-released: 2026-12-18
+license: [MIT, CC-BY-4.0]
+keywords:
+  - explainability
+  - interpretability
+  - feature importance
+  - training dynamics
+repository-code: "https://github.com/EduHDuarte/explanations-in-motion"
+url: "https://github.com/EduHDuarte/explanations-in-motion/releases"
+authors:
+  - family-names: "Halmenschlager Duarte"
+    given-names: "Eduardo Aurélio"
+preferred-citation:
+  type: thesis
+  title: "Evaluating the Evolution of Post-hoc Interpretability Explanations During the Training Process of Machine Learning Models"
+  thesis-type: "Undergraduate thesis (Computer Science)"
+  authors:
+    - family-names: "Halmenschlager Duarte"
+      given-names: "Eduardo Aurélio"
+  institution:
+    name: "Universidade Federal do Rio Grande do Sul (UFRGS), Instituto de Informática"
+    city: "Porto Alegre"
+    country: BR
+  year: 2026
+  month: 12

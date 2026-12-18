@@ -1,0 +1,16 @@
+{
+  "model": "xgb",
+  "dataset": "adult",
+  "seed": 0,
+  "ceiling": 10000,
+  "task": "binary",
+  "n_train": 26048,
+  "n_holdout": 6513,
+  "n_features": 108,
+  "seconds": 24.1,
+  "commit": "cb3e6d2ddeaf48cf1741a0b738488b101cbd77b9",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.4.1"
+}

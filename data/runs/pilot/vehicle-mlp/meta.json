@@ -1,0 +1,16 @@
+{
+  "model": "mlp",
+  "dataset": "vehicle",
+  "seed": 0,
+  "ceiling": 10000,
+  "task": "multiclass",
+  "n_train": 676,
+  "n_holdout": 170,
+  "n_features": 18,
+  "seconds": 14.6,
+  "commit": "cb3e6d2ddeaf48cf1741a0b738488b101cbd77b9",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0"
+}
